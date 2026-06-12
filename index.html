@@ -3,63 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+<meta http-equiv="CDN-Cache-Control" content="no-cache">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>客户进度跟进表 — 云端协作版</title>
 <style>
 :root{--bg:#f5f7fa;--cb:#fff;--bd:#e2e8f0;--tx:#1e293b;--t2:#64748b;--p:#3b82f6;--pl:#eff6ff;--d:#ef4444;--s:#22c55e;--sh:0 1px 3px rgba(0,0,0,.08);--r:8px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);padding:16px;line-height:1.5}
-.lo{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center}
-.lb{background:var(--cb);border:1px solid var(--bd);border-radius:12px;padding:32px;width:380px;box-shadow:0 4px 24px rgba(0,0,0,.1);text-align:center}
-.lb h2{font-size:20px;margin-bottom:24px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);padding:10px;line-height:1.4}
+.lo{position:fixed;inset:0;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);z-index:1000;display:flex;align-items:center;justify-content:center}
+.lb{background:var(--cb);border:none;border-radius:16px;padding:36px 32px;width:400px;box-shadow:0 8px 40px rgba(0,0,0,.15);text-align:center}
+.lb h2{font-size:22px;margin-bottom:8px}
+.lb .login-sub{font-size:12px;color:var(--t2);margin-bottom:24px}
 .lb label{display:block;font-size:13px;font-weight:600;color:var(--t2);text-align:left;margin-bottom:4px}
-.lb input,.lb select{width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:6px;font-size:14px;outline:none;margin-bottom:16px}
+.lb input,.lb select{width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:8px;font-size:14px;outline:none;margin-bottom:14px;transition:border-color .2s}
 .lb input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
-.lb .lbtn{width:100%;padding:10px;background:var(--p);color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer}
-.lb .lbtn:hover{background:#2563eb}
-.lb .hint{font-size:11px;color:var(--t2);margin-top:12px}
-.hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
-.hd h1{font-size:20px;font-weight:700}
+.lb .lbtn{width:100%;padding:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.lb .lbtn:hover{opacity:.9}
+.lb .hint{font-size:11px;color:var(--t2);margin-top:14px}
+.hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.hd h1{font-size:18px;font-weight:700}
 .ha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ut{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
 .ua{background:#fef3c7;color:#92400e}.us{background:#e0e7ff;color:#3730a3}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}}
-.sc{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:12px;box-shadow:var(--sh)}
-.sc .lb{font-size:12px;color:var(--t2);margin-bottom:2px}
-.sc .vl{font-size:24px;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.stats .sc{flex:1 1 0;min-width:120px}
+.stats .sd{flex-basis:100%;width:100%}
+.stats .charts{display:flex;gap:8px;flex-basis:100%;flex-wrap:wrap}
+.stats .charts .sd{flex:1;min-width:280px}
+@media(max-width:900px){.stats .sc{flex:1 1 100px;min-width:100px}}
+@media(max-width:600px){.stats .sc{flex:1 1 45%}}
+.sc{background:var(--cb);border:none;border-radius:12px;padding:12px 10px;box-shadow:0 2px 12px rgba(0,0,0,.06);text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:72px}
+.sc .lb{font-size:10px;color:var(--t2);margin-bottom:3px}
+.sc .vl{font-size:22px;font-weight:800}
 .sct .vl{color:var(--p)}.scs .vl{color:#166534}.sca .vl{color:#1d4ed8}.scd .vl{color:var(--d)}
-.sd{grid-column:1/-1;background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;box-shadow:var(--sh)}
+.sd{width:100%;background:var(--cb);border:none;border-radius:12px;padding:12px 16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .sd .tt{font-size:12px;color:var(--t2);margin-bottom:8px;font-weight:600}
-.bars{display:flex;gap:3px;height:60px;align-items:flex-end;padding-bottom:18px}
-.bar{flex:1;min-width:18px;border-radius:3px;cursor:pointer;position:relative;transition:transform .15s;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.bar:hover{filter:brightness(0.85)}
-.bar .bn{font-size:11px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.bar .bl{position:absolute;bottom:-18px;font-size:10px;color:var(--tx);font-weight:700;white-space:nowrap}
+.bars{display:flex;gap:6px;height:70px;align-items:flex-end;padding-bottom:30px}
+.bar{flex:1;min-width:22px;border-radius:3px;cursor:pointer;position:relative;transition:transform .15s;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.bar:hover{filter:brightness(0.85);transform:scaleY(1.1)}
+.bar .bn{font-size:10px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6);padding-bottom:2px}
+.bar .bl{position:absolute;bottom:-20px;font-size:9px;color:var(--tx);font-weight:700;white-space:nowrap}
 .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tr{display:flex;gap:6px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:5px;font-size:13px;font-weight:500;border:1px solid var(--bd);background:var(--cb);color:var(--tx);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:500;border:1px solid var(--bd);background:var(--cb);color:var(--tx);cursor:pointer;transition:all .15s;white-space:nowrap}
 .btn:hover{background:#f1f5f9}.bp{background:var(--p);color:#fff;border-color:var(--p)}.bp:hover{background:#2563eb}
-.bd{background:var(--d);color:#fff;border-color:var(--d)}.bd:hover{background:#dc2626}
+.bd{color:var(--d);border-color:transparent;background:transparent}.bd:hover{background:#fef2f2}
 .bs{background:var(--s);color:#fff;border-color:var(--s)}.bs:hover{background:#16a34a}
-.bsm{padding:3px 8px;font-size:11px}
+.bsm{padding:3px 6px;font-size:10px}
+/* 状态标签 */
+.stag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid transparent}
+.stag:hover{filter:brightness(0.9)}
 .fg{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .fg select,.fg input{padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-size:12px;background:#fff;color:var(--tx);outline:none}
 .fg select:focus,.fg input:focus{border-color:var(--p);box-shadow:0 0 0 2px rgba(59,130,246,.15)}
 .ds{font-size:11px;color:var(--t2)}
-.tw{background:var(--cb);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tw{background:var(--cb);border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden}
 .ts{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:960px}
-thead{background:#f8fafc;position:sticky;top:0;z-index:2}
-th{padding:8px 8px;text-align:center;font-size:12px;font-weight:600;color:var(--t2);border-bottom:2px solid var(--bd);white-space:nowrap}
+table{width:100%;border-collapse:collapse;min-width:700px;table-layout:fixed}
+thead{background:#f1f5f9;position:sticky;top:0;z-index:2}
+th{padding:5px 2px;text-align:center;font-size:10px;font-weight:600;color:var(--t2);border-bottom:2px solid var(--bd);white-space:nowrap}
 th.so{cursor:pointer}th.so:hover{color:var(--p)}
-td{padding:7px 8px;font-size:13px;border-bottom:1px solid var(--bd);vertical-align:middle;text-align:center}
+td{padding:4px 2px;font-size:11px;border-bottom:1px solid var(--bd);vertical-align:middle;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:0}
+tr:nth-child(even){background:rgba(0,0,0,.02)}
+tr.locked:nth-child(even){background:rgba(0,0,0,.02)}
 tr.locked{opacity:.5}tr.locked td[contenteditable]{cursor:not-allowed;background:#f9fafb}
 tr.locked select{pointer-events:none;background:#f3f4f6}tr.locked .btn{display:none}
 mark.sh{background:#fde68a;color:#000;padding:1px 2px;border-radius:2px}
+#tb img,#tb svg,#tb iframe,#tb video,#tb canvas,#tb style,#tb script{display:none!important}
+#tb *{max-width:100%!important}
 td[contenteditable]{outline:none;border-radius:3px;cursor:text;min-width:40px}
 td[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--p);background:var(--pl)}
 .r0 td:first-child{box-shadow:inset 3px 0 0 #818cf8}.r0,.r0:hover{background:#c7d2fe}
@@ -89,13 +103,24 @@ td.ov{color:#ef4444;font-weight:600}
 @media print{body{background:#fff;padding:0}.ha,.toolbar,.stats,.ft,.btn,.mo,.tb,.lo{display:none!important}.tw{box-shadow:none;border:1px solid #ccc}}
 @media(max-width:900px){body{padding:8px}.hd h1{font-size:16px}.btn{padding:5px 8px;font-size:11px}th,td{padding:5px 6px;font-size:11px}th.ch,td.ch{display:none}table{min-width:auto}.toolbar{flex-direction:column}.fg{width:100%}.fg input{flex:1}}
 @media(max-width:500px){.stats{grid-template-columns:1fr}.sc{padding:8px}.sc .vl{font-size:18px}.sc .lb{font-size:11px}.lb{padding:24px 16px}.lb h2{font-size:18px}.lb input,.lb select{padding:8px 12px;font-size:13px}.hd{flex-direction:column;align-items:flex-start}.ha{width:100%}}
+body>img,body>svg,body>iframe,body>video,body>canvas,body>object,body>embed,#app img,#app svg,#app iframe,#app video,#app canvas,#app object,#app embed,#tb img,#tb svg,#tb iframe,#tb video,#tb canvas,#tb object,#tb embed{display:none!important;visibility:hidden!important;width:0!important;height:0!important;max-width:0!important;max-height:0!important;overflow:hidden!important}
+body,#app,#tb{background-image:none!important}
+#app *,#tb *{max-width:100%!important;box-sizing:border-box!important}
+/* V2.1.3 隐藏CloudBase注入元素 */
+[tcb-warning],.tcb-warning,#tcb-banner,[class*="tcb"],[id*="tcb-banner"],div[style*="warning"]{display:none!important}
+html,body{background:#f4f7fb!important;background-image:none!important}
+body::before,body::after,html::before,html::after{content:none!important;display:none!important}
+[tcb-warning],[tcb-warning] *,[class*="tcb-warning"],[id*="tcb-warning"],[class*="cloudbase"],[id*="cloudbase"],[class*="CloudBase"],[id*="CloudBase"],[class*="warning"],[id*="warning"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;max-width:0!important;max-height:0!important;overflow:hidden!important}
+body>img,body>svg,body>iframe,body>video,body>canvas,body>object,body>embed,body>picture,body>source{display:none!important;visibility:hidden!important;width:0!important;height:0!important;max-width:0!important;max-height:0!important;overflow:hidden!important}
 </style>
 </head>
 <body>
 
+<!-- ════════ 登录 ════════ -->
 <div class="lo" id="lo2">
 <div class="lb">
-  <h2>🔐 登录</h2>
+  <h2>📋 客户进度跟进表</h2>
+  <div class="login-sub">内部协作 · 云端同步</div>
   <label>用户名</label>
   <input type="text" id="ln" placeholder="输入用户名">
   <label>密码</label>
@@ -105,6 +130,7 @@ td.ov{color:#ef4444;font-weight:600}
 </div>
 </div>
 
+<!-- ════════ 加载 ════════ -->
 <div id="l1" style="position:fixed;inset:0;background:#f5f7fa;z-index:999;display:none;align-items:center;justify-content:center;font-size:17px;color:#64748b"><div style="text-align:center">⏳ 连接中...<br><span style="font-size:11px">正在加载数据</span></div></div>
 
 <div id="app">
@@ -112,25 +138,29 @@ td.ov{color:#ef4444;font-weight:600}
   <h1>📋 客户进度跟进表 <span style="font-size:13px;color:var(--s)">☁ 云端</span></h1>
   <div class="ha">
     <span id="ub" class="ut"></span>
-    <button class="btn bsm" onclick="refreshData()">🔄 刷新</button>
     <button class="btn bp" onclick="add()">＋ 新增</button>
     <button class="btn bs" onclick="document.getElementById('cfi').click()">📥 导入</button>
     <input type="file" id="cfi" accept=".csv" style="display:none" onchange="imp(this)">
-    <button class="btn" onclick="exp()">📤 导出</button>
+    <button class="btn" onclick="exp('filtered')">📤 导出筛选</button>
+    <button class="btn" onclick="exp('all')">📤 导出全部</button>
     <button class="btn" onclick="window.print()">🖨 打印</button>
     <button class="btn bsm" onclick="acctMgmt()" id="acctBtn" style="display:none">👥 账号管理</button>
+    <button class="btn bsm" onclick="showLog()" id="logBtn" style="display:none">📋 操作日志</button>
     <button class="btn bsm" onclick="chPw()">🔒 改密</button>
+    <button class="btn bsm" onclick="refreshData()">🔄 刷新</button>
     <button class="btn bsm" onclick="lout()">🚪 退出</button>
   </div>
 </div>
 
 <div class="stats" id="stats"></div>
-
-<div class="tb" id="tb2"><span>🗑 回收站 <strong id="tn">0</strong> 条</span><div><button class="btn bsm" onclick="ra()">↩ 全部恢复</button> <button class="btn bsm bd" onclick="et()">清空</button></div></div>
+<div class="tb" id="tb2"><span>🗑 回收站 <strong id="tn">0</strong> 条</span><div><button class="btn bsm" onclick="raAll()">↩ 恢复</button> <button class="btn bsm bd" onclick="et()">清空</button></div></div>
 
 <div class="toolbar">
   <div class="tl"><div class="fg">
-    <label style="font-size:12px;color:var(--t2)">筛选:</label>
+    <button class="btn bsm" onclick="quickFilter('today')" id="qfToday">📅 今日</button>
+    <button class="btn bsm" onclick="quickFilter('overdue')" id="qfOverdue">⚠️ 逾期</button>
+    <button class="btn bsm" onclick="quickFilter('week')" id="qfWeek">📆 本周</button>
+    <label style="font-size:12px;color:var(--t2);margin-left:8px">筛选:</label>
     <select id="fs" onchange="page=1;rt()"><option value="全部">全部状态</option><option value="预约开户">预约开户</option><option value="已开户">已开户</option><option value="预约下户">预约下户</option><option value="已下户">已下户</option><option value="提交审批">提交审批</option><option value="补件中">补件中</option><option value="已审批">已审批</option><option value="已签约">已签约</option><option value="已入押">已入押</option><option value="已放款">已放款</option><option value="已拒绝">已拒绝</option></select>
     <input type="date" id="ff" onchange="page=1;rt()" style="width:125px"><span class="ds">→</span><input type="date" id="ft" onchange="page=1;rt()" style="width:125px">
     <input type="text" id="fk" placeholder="🔍 搜索..." oninput="page=1;rt()" style="width:140px">
@@ -140,20 +170,27 @@ td.ov{color:#ef4444;font-weight:600}
 </div>
 
 <div class="tw"><div class="ts"><table><thead><tr>
-  <th style="width:35px">#</th><th class="so" onclick="stt('date')" style="width:95px">📅 日期</th>
-  <th style="width:65px">👤 客户</th><th class="so" onclick="stt('bank')" style="width:170px">🏦 行口（地点）</th>
-  <th class="so" onclick="stt('applyAmount')" style="width:75px">📝 授信</th>
-  <th class="so" onclick="stt('loanAmount')" style="width:75px">✅ 放款</th>
-  <th class="so" onclick="stt('status')" style="width:80px">📊 状态</th>
-  <th style="min-width:140px">📝 进度详情</th>
-  <th class="ch" style="min-width:90px">💬 备注</th>
-  <th class="so" onclick="stt('nextDate')" style="width:95px">⏰ 下次跟进</th>
-  <th style="width:65px">🏷 归属</th><th style="width:65px">⚙</th>
+  <th style="width:30px">#</th><th class="so" onclick="stt('date')" style="width:80px">📅 日期</th>
+  <th style="width:50px">👤 客户</th><th class="so" onclick="stt('bank')" style="width:130px">🏦 行口</th>
+  <th class="so" onclick="stt('applyAmount')" style="width:55px">📝 授信</th>
+  <th class="so" onclick="stt('loanAmount')" style="width:55px">✅ 放款</th>
+  <th class="so" onclick="stt('status')" style="width:70px">📊 状态</th>
+  <th style="width:160px">📝 详情</th>
+  <th class="ch" style="width:120px">💬 备注</th>
+  <th class="so" onclick="stt('nextDate')" style="width:80px">⏰ 跟进</th>
+  <th style="width:50px">🏷 归属</th><th style="width:55px">⚙</th>
 </tr></thead><tbody id="tb"></tbody></table></div></div>
 
 <div style="display:flex;justify-content:flex-end;margin:10px 0"><span id="pp"></span></div>
-<div class="ft">☁ 云端协作 — 20秒刷新 &nbsp;|&nbsp; 🖱 点🔄手动刷新 &nbsp;|&nbsp; ⌘K搜索 ⌘N新增 &nbsp;|&nbsp; <span id="ls">—</span></div>
+<div class="ft">☁ V2.1.4 内部增强版 | 20秒刷新 | ⌘K搜索 | 今日/逾期/本周跟进 | <span id="ls">—</span></div>
 </div>
+
+<!-- ════════ 操作日志模态框 ════════ -->
+<div class="mo" id="lm"><div class="modal" style="width:700px">
+  <h3>📋 操作日志</h3>
+  <div id="logList" style="max-height:400px;overflow-y:auto;font-size:12px"></div>
+  <div class="ma"><button class="btn" onclick="document.getElementById('lm').classList.remove('on')">关闭</button></div>
+</div></div>
 
 <div class="mo" id="am"><div class="modal">
   <h3>👥 账号管理</h3>
@@ -169,6 +206,13 @@ td.ov{color:#ef4444;font-weight:600}
   <div class="ma"><button class="btn" onclick="document.getElementById('am').classList.remove('on')">关闭</button></div>
 </div></div>
 
+<!-- CSV导入预览 -->
+<div class="mo" id="importModal"><div class="modal" style="width:650px">
+  <h3>📥 CSV 导入预览</h3>
+  <div id="importPreview"></div>
+  <div class="ma"><button class="btn" onclick="document.getElementById('importModal').classList.remove('on')">取消</button><button class="btn bp" onclick="doImport()">确认导入</button></div>
+</div></div>
+
 <div class="mo" id="mo"><div class="modal">
   <h3 id="mt">新增记录</h3>
   <div class="f"><label>日期</label><input type="date" id="f1"></div>
@@ -180,87 +224,128 @@ td.ov{color:#ef4444;font-weight:600}
   <div class="f"><label>进度详情</label><textarea id="f7" rows="2"></textarea></div>
   <div class="f"><label>备注</label><textarea id="f10" rows="2"></textarea></div>
   <div class="f"><label>下次跟进日期</label><input type="date" id="f11"></div>
-  <div class="f"><label>归属人</label><input type="text" id="f12" style="background:#f3f4f6" readonly></div>
+  <div class="f"><label>归属人</label><select id="f12" style="background:#f3f4f6"><option value="">请选择</option></select></div>
   <input type="hidden" id="f0">
   <div class="ma"><button class="btn" onclick="cm()">取消</button><button class="btn bp" onclick="sv()">保存</button></div>
 </div></div>
 
 <script>
+// ════════ 账号密码 ════════
+const CS=['#c7d2fe','#bae6fd','#e9d5ff','#fecdd3','#fde68a','#fecaca','#fbcfe8','#fed7aa','#99f6e4','#bbf7d0','#e5e7eb'];
 const U='https://ruvlkftxveidryzfigyw.supabase.co/rest/v1/customer_tracking';
 const AU=U.replace('customer_tracking','user_accounts');
 const LU=U.replace('customer_tracking','change_log');
-const HP='8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
-const HP9='15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225';
-const ACCOUNTS={super:{'sunjia8888':HP9},deputy:{'程锐':HP},sub:{'张经理':HP,'李主管':HP,'王经理':HP,'陈主管':HP,'赵主管':HP,'刘经理':HP}};
 const SUPER_NAME='sunjia8888';let cu=null,acctList=[];
-const LA={};function crl(n){var a=LA[n];if(!a)return true;if(Date.now()>a.lt){delete LA[n];return true}return false}
-function rfl(n){if(!LA[n])LA[n]={c:0,lt:0};LA[n].c++;if(LA[n].c>=5)LA[n].lt=Date.now()+600000}
-function ra(){delete LA[n]} // n is passed in
-function ra2(n){delete LA[n]}
-async function h256(m){var e=new TextEncoder(),h=await crypto.subtle.digest('SHA-256',e.encode(m));return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
-
 const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1dmxrZnR4dmVpZHJ5emZpZ3l3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4OTYxNTksImV4cCI6MjA5NjQ3MjE1OX0.nNLt0yI9hKla2vuQGcflEAGb9grdVPiIAWCD1wvolAQ';
 const H={'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'};
 const GT=q=>fetch(U+'?'+new URLSearchParams(q||{}),{headers:H}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 const PO=b=>fetch(U,{method:'POST',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-const PAp=(q,b)=>fetch(U+'?'+new URLSearchParams(q||{}),{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const PA=(q,b)=>fetch(U+'?'+new URLSearchParams(q||{}),{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 const DE=q=>fetch(U+'?'+new URLSearchParams(q||{}),{method:'DELETE',headers:H});
+
+// SHA256 哈希
+async function h256(m){var e=new TextEncoder(),h=await crypto.subtle.digest('SHA-256',e.encode(m));return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function weekEndStr(){var d=new Date(),day=d.getDay()||7;d.setDate(d.getDate()+(7-day));return d.toISOString().slice(0,10)}
+function fmtTime(v){return v?new Date(v).toLocaleString('zh-CN'):''}
+function currentFilterLabel(mode){var qf=window._quickFilter||'',map={today:'今日需跟进',overdue:'已逾期',week:'本周跟进'};if(mode==='all')return'全部可见';if(qf)return map[qf]||'筛选结果';var fs=document.getElementById('fs')?document.getElementById('fs').value:'全部';return fs&&fs!=='全部'?fs:'筛选结果'}
+
+// 操作日志
+function wrLog(action,recId,detail,fieldName,oldValue,newValue,customerName){
+  var u=cu?cu.name:'?';
+  var body={username:u,action:action,record_id:recId||null,detail:detail||''};
+  if(customerName!==undefined)body.customer_name=customerName||'';
+  if(fieldName!==undefined)body.field_name=fieldName||'';
+  if(oldValue!==undefined)body.old_value=String(oldValue==null?'':oldValue);
+  if(newValue!==undefined)body.new_value=String(newValue==null?'':newValue);
+  fetch(LU,{method:'POST',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify(body)}).catch(function(){
+    fetch(LU,{method:'POST',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({username:u,action:action,record_id:recId||null,detail:detail||''})}).catch(function(){})
+  })
+}
+function noteHistory(id,oldVal,newVal){wrLog('note_edit',id,'备注修改','note',oldVal,newVal)}
+
+// 登录限流（5次错锁10分钟）
+const LA={};
+function crl(n){var a=LA[n];if(!a)return true;if(Date.now()>a.lt){delete LA[n];return true}return false}
+function rfl(n){if(!LA[n])LA[n]={c:0,lt:0};LA[n].c++;if(LA[n].c>=5)LA[n].lt=Date.now()+600000}
+function ra(n){delete LA[n]}
 
 let records=[],trash=[],sc=null,sd='asc',st='',page=1,ps=10;
 const STS=['预约开户','已开户','预约下户','已下户','提交审批','补件中','已审批','已签约','已入押','已放款','已拒绝'];
 const SI=STS.reduce((a,s,i)=>{a[s]=i;return a},{});
 const DM={date:'date',customerName:'customer_name',bank:'bank',applyAmount:'apply_amount',loanAmount:'loan_amount',status:'status',detail:'detail',note:'note',nextDate:'next_date',person:'person'};
-
-function mr(r){return{id:r.id,date:r.date||'',customerName:r.customer_name||'',bank:r.bank||'',applyAmount:r.apply_amount!=null?String(r.apply_amount):'',loanAmount:r.loan_amount!=null?String(r.loan_amount):'',status:r.status||'预约开户',detail:r.detail||'',note:r.note||'',nextDate:r.next_date||'',person:r.person||'',isDeleted:r.is_deleted||false}}
+function mr(r){return{id:r.id,date:r.date||'',customerName:r.customer_name||'',bank:r.bank||'',applyAmount:r.apply_amount!=null?String(r.apply_amount):'',loanAmount:r.loan_amount!=null?String(r.loan_amount):'',status:r.status||'预约开户',detail:r.detail||'',note:r.note||'',nextDate:r.next_date||'',person:r.person||'',isDeleted:r.is_deleted||false,deletedAt:r.deleted_at||'',deletedBy:r.deleted_by||'',updatedBy:r.updated_by||''}}
+function getPersonList(){var s=new Set();(acctList||[]).forEach(function(a){if((a.role==='sub'||a.role==='deputy')&&a.is_active!==false)s.add(a.username)});return Array.from(s).sort()}
 function ce(r){return cu&&(cu.role==='super'||cu.role==='deputy'||r.person===cu.name)}
 function cei(id){var r=records.find(function(x){return x.id===id})||trash.find(function(x){return x.id===id});return r?ce(r):false}
+function visibleRecords(){var fs=document.getElementById('fs').value,fk=document.getElementById('fk').value.toLowerCase(),ff=document.getElementById('ff').value,ftv=document.getElementById('ft').value,qf=window._quickFilter||'';return records.filter(function(r){if(cu&&cu.role==='sub'&&r.person!==cu.name)return false;if(fs!=='全部'&&r.status!==fs)return false;if(ff&&r.date<ff)return false;if(ftv&&r.date>ftv)return false;if(qf==='today'&&r.nextDate!==todayStr())return false;if(qf==='overdue'&&!(r.nextDate&&r.nextDate<todayStr()&&r.status!=='已放款'&&r.status!=='已拒绝'))return false;if(qf==='week'&&!(r.nextDate&&r.nextDate>=todayStr()&&r.nextDate<=weekEndStr()))return false;if(fk){var h=(r.customerName+r.bank+r.applyAmount+r.loanAmount+r.detail+r.note+r.person+r.nextDate+r.status).toLowerCase();if(!h.includes(fk))return false}return true})}
+function safeHighlight(td,keyword){var text=td.textContent||'';td.textContent='';if(!keyword){td.textContent=text;return}var lower=text.toLowerCase(),key=keyword.toLowerCase(),pos=0,idx;while((idx=lower.indexOf(key,pos))>=0){if(idx>pos)td.appendChild(document.createTextNode(text.slice(pos,idx)));var mark=document.createElement('mark');mark.className='sh';mark.textContent=text.slice(idx,idx+keyword.length);td.appendChild(mark);pos=idx+keyword.length}if(pos<text.length)td.appendChild(document.createTextNode(text.slice(pos)))}
 
+// ════════ 登录 ════════
+function orc(){}
 async function dlg(){
   var n=document.getElementById('ln').value.trim(),pw=document.getElementById('lpw').value.trim();
   if(!n||!pw){alert('请输入用户名和密码');return}
   if(!crl(n)){alert('登录尝试次数过多，请10分钟后再试');return}
   var hpw=await h256(pw);
-  try{var db=await fetch(AU+'?select=*&username=eq.'+encodeURIComponent(n)+'&is_active=eq.true',{headers:{apikey:K,'Authorization':'Bearer '+K}}).then(function(r){return r.json()});
-  if(db&&db.length>0&&db[0].password===hpw){ra2(n);cu={name:n,role:db[0].role};loginOk(db[0].role,n);return}}
-  catch(e){}
-  var roles=['super','deputy','sub'],found=null;
-  for(var i=0;i<roles.length;i++){var list=ACCOUNTS[roles[i]]||{};if(list[n]&&list[n]===hpw){found=roles[i];break}}
-  if(!found){rfl(n);alert('用户名或密码错误');return}
-  ra2(n);cu={name:n,role:found};loginOk(found,n)}
+  try{
+    var db=await fetch(AU+'?select=*&username=eq.'+encodeURIComponent(n)+'&is_active=eq.true',{headers:{apikey:K,'Authorization':'Bearer '+K}}).then(function(r){return r.json()});
+    if(db&&db.length>0&&db[0].password===hpw){ra(n);cu={name:n,role:db[0].role};try{await fetch(AU+'?username=eq.'+encodeURIComponent(n),{method:'PATCH',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({last_login_at:new Date().toISOString()})})}catch(e){}loginOk(db[0].role,n);return}
+  }catch(e){}
+  rfl(n);alert('用户名或密码错误')
+}
+function loginOk(r,n){localStorage.setItem('cu',JSON.stringify({name:n,role:r,ts:Date.now()}));document.getElementById('lo2').style.display='none';document.getElementById('app').style.display='block';var b=document.getElementById('ub'),label=r==='super'?'👑 总控':(r==='deputy'?'🥈 控制':'👤 '+n);b.textContent=label;b.className='ut '+(r==='sub'?'us':'ua');if(r==='super'||r==='deputy'){document.getElementById('acctBtn').style.display='inline-flex'}if(r==='super'){document.getElementById('logBtn').style.display='inline-flex'}document.getElementById('l1').style.display='flex';ri();loadAccts().then(cl)}
+function lout(msg){if(msg||confirm('退出？')){cu=null;localStorage.removeItem('cu');document.getElementById('lo2').style.display='flex';document.getElementById('app').style.display='none';records=[];document.getElementById('acctBtn').style.display='none';document.getElementById('logBtn').style.display='none';clearTimeout(window._t)}}
 
-function loginOk(r,n){localStorage.setItem('cu',JSON.stringify({name:n,role:r}));document.getElementById('lo2').style.display='none';document.getElementById('app').style.display='block';var b=document.getElementById('ub'),label=r==='super'?'👑 总控':(r==='deputy'?'🥈 控制':'👤 '+n);b.textContent=label;b.className='ut '+(r==='sub'?'us':'ua');if(r==='super'||r==='deputy')document.getElementById('acctBtn').style.display='inline-flex';document.getElementById('l1').style.display='flex';ri();cl();
-fetch(AU+'?select=*&is_active=eq.true',{headers:{apikey:K,'Authorization':'Bearer '+K}}).then(function(r2){return r2.json()}).then(function(list){(list||[]).forEach(function(a){if(!ACCOUNTS[a.role])ACCOUNTS[a.role]={};ACCOUNTS[a.role][a.username]=a.password})}).catch(function(){})}
+// 操作日志
+async function showLog(){document.getElementById('lm').classList.add('on');var l=document.getElementById('logList');l.innerHTML='<div style="text-align:center;padding:20px;color:var(--t2)">加载中...</div>';try{var d=await fetch(LU+'?select=*&order=created_at.desc&limit=100',{headers:H}).then(function(r){return r.json()});l.innerHTML=(d||[]).map(function(e){var act={'insert':'➕新增','update':'✏️修改','delete':'🗑删除','restore':'↩️恢复','purge':'🔥清空','note_edit':'💬备注','password':'🔒改密','account':'👥账号'};var t=new Date(e.created_at).toLocaleString('zh-CN');var change=e.field_name?(' <span style="color:var(--t2)">'+esc(e.field_name)+': '+esc(e.old_value||'')+' → '+esc(e.new_value||'')+'</span>'):'';var cname=e.customer_name?(' <b>'+esc(e.customer_name)+'</b>'):'';return'<div style="padding:6px 8px;border-bottom:1px solid var(--bd)"><strong>'+t+'</strong> <span style="color:var(--p)">'+esc(e.username)+'</span> '+(act[e.action]||esc(e.action))+' #'+esc(e.record_id||'')+cname+change+' <span style="color:var(--t2)">'+esc(e.detail||'')+'</span></div>'}).join('')||'<div style="text-align:center;padding:20px;color:var(--t2)">暂无操作记录</div>'}catch(e){l.innerHTML='<div style="text-align:center;padding:20px;color:var(--d)">加载失败</div>'}}
+function ri(){clearTimeout(window._t);window._t=setTimeout(function(){lout(true)},3600000)}document.addEventListener('click',ri);document.addEventListener('keydown',ri)
 
+// ════════ 账号管理 ════════
+async function loadAccts(){try{var d=await fetch(AU+'?select=*&order=id.desc',{headers:H}).then(function(r){return r.json()});acctList=d||[];renderAccts();return acctList}catch(e){acctList=[];return acctList}}
+function renderAccts(){
+  var list=acctList;if(!cu)return;
+  if(cu.role==='deputy')list=list.filter(function(a){return a.username!==SUPER_NAME});
+  document.getElementById('acctList').innerHTML=list.map(function(a){
+    var canEdit=(cu.role==='super'||a.username!==SUPER_NAME);
+    var roleLabel=a.role==='super'?'👑':(a.role==='deputy'?'🥈':'👤');
+    var last=a.last_login_at?(' / 最近登录:'+fmtTime(a.last_login_at)):'';
+    return'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid var(--bd)"><span>'+roleLabel+' <strong>'+esc(a.username)+'</strong> 密码:<code>******</code> '+(a.is_active?'✅':'❌')+last+'</span><div>'+(canEdit?'<button class="btn bsm" onclick="acctUpd('+a.id+',\''+esc(String(a.username)).replace(/'/g,'&#39;')+'\',\''+a.role+'\','+a.is_active+')">✏️</button> <button class="btn bsm" onclick="resetAcctPw('+a.id+',\''+esc(String(a.username)).replace(/'/g,'&#39;')+'\')">重置密码</button> <button class="btn bsm bd" onclick="delAcct('+a.id+')">🗑</button>':'<span style="font-size:10px;color:var(--t2)">受保护</span>')+'</div></div>'}).join('')||'<div style="color:var(--t2);text-align:center;padding:20px">暂无账号</div>'}
+async function addAcct(){var n=document.getElementById('aun').value.trim(),rp=document.getElementById('apw').value.trim()||'123456',r=document.getElementById('arl').value;if(!n){alert('请输入用户名');return};if(cu.role==='deputy'&&r==='super'){alert('控制不能创建总控账号');return};var hp=await h256(rp);try{await fetch(AU,{method:'POST',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({username:n,password:hp,role:r,must_change_password:true})});wrLog('account',null,'新增账号 '+n);document.getElementById('aun').value='';document.getElementById('apw').value='';loadAccts()}catch(e){alert('用户名已存在或添加失败')}}
+async function acctUpd(id,n,r,ia){var nn=prompt('新用户名（取消=不改）',n);if(nn==null)return;var nr=prompt('角色：super/deputy/sub',r);if(nr==null)return;if(['super','deputy','sub'].indexOf(nr)<0){alert('角色只能是 super/deputy/sub');return}if(cu.role==='deputy'&&nr==='super'){alert('控制不能设置总控');return}var na=confirm('启用账号？确定=启用 取消=禁用');try{await fetch(AU+'?id=eq.'+id,{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({username:nn,role:nr,is_active:na,updated_at:new Date().toISOString()})});wrLog('account',null,'修改账号 '+n+' → '+nn);loadAccts()}catch(e){alert('修改失败')}}
+async function resetAcctPw(id,n){var np=prompt('给「'+n+'」设置新密码：','123456');if(!np||np.length<3){alert('密码至少3位');return}var hp=await h256(np);try{await fetch(AU+'?id=eq.'+id,{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({password:hp,must_change_password:true,updated_at:new Date().toISOString()})});wrLog('account',null,'重置密码 '+n);alert('✅ 已重置密码');loadAccts()}catch(e){alert('重置失败')}}
+async function delAcct(id){if(!confirm('删除此账号？'))return;try{await fetch(AU+'?id=eq.'+id,{method:'DELETE',headers:H});wrLog('account',null,'删除账号 '+id);loadAccts()}catch(e){alert('删除失败')}}
+function acctMgmt(){if(cu.role==='deputy')document.getElementById('arlSuper').style.display='none';else document.getElementById('arlSuper').style.display='';loadAccts();document.getElementById('am').classList.add('on')}
+
+// ════════ 连接 ════════
 async function cl(){try{await GT({select:'id',limit:'1'});await lr();document.getElementById('l1').style.display='none';setInterval(lr,20000);document.getElementById('ls').textContent='☁ 在线 20s刷新'}catch(e){document.getElementById('l1').innerHTML='<div style="text-align:center">⚠️ 无法连接</div>'}}
 function refreshData(){document.getElementById('ls').textContent='刷新中...';lr().then(function(){document.getElementById('ls').textContent='☁ 在线 20s刷新'})}
 async function lr(){try{var a=await GT({select:'*',is_deleted:'eq.false',order:'id.desc'});records=(a||[]).map(mr);var b=await GT({select:'*',is_deleted:'eq.true',order:'updated_at.desc'});trash=(b||[]).map(mr);rt();utb()}catch(e){console.error(e)}}
 
+// ════════ 渲染 ════════
 function rt(){
   if(!cu)return;
-  var fs=document.getElementById('fs').value,fk=document.getElementById('fk').value.toLowerCase(),ff=document.getElementById('ff').value,ftv=document.getElementById('ft').value;st=fk;
-  var fd=records.filter(function(r){
-    if(cu.role==='sub'&&r.person!==cu.name)return false;
-    if(fs!=='全部'&&r.status!==fs)return false;if(ff&&r.date<ff)return false;if(ftv&&r.date>ftv)return false;
-    if(fk){var h=(r.customerName+r.bank+r.applyAmount+r.loanAmount+r.detail+r.note+r.person+r.nextDate+r.status).toLowerCase();if(!h.includes(fk))return false}
-    return true});
+  var fk=document.getElementById('fk').value.toLowerCase();st=fk;
+  var fd=visibleRecords();
   if(sc)fd.sort(function(a,b){var va=(a[sc]||'').toString(),vb=(b[sc]||'').toString();return sd==='asc'?va.localeCompare(vb,'zh-CN'):vb.localeCompare(va,'zh-CN')});
   var tp=Math.max(1,Math.ceil(fd.length/ps));if(page>tp)page=tp;if(page<1)page=1;
   var start=(page-1)*ps,pgd=fd.slice(start,start+ps),td=new Date().toISOString().slice(0,10);
   document.getElementById('tb').innerHTML=pgd.map(function(r,i){
     var ov=r.nextDate&&r.nextDate<td&&r.status!=='已放款'&&r.status!=='已拒绝',si=SI[r.status]||0,ed=ce(r);
     return'<tr class="r'+si+(ed?'':' locked')+'"><td>'+(start+i+1)+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="date" data-id="'+r.id+'">'+r.date+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="customerName" data-id="'+r.id+'">'+(r.customerName||'')+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="bank" data-id="'+r.id+'">'+r.bank+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="applyAmount" data-id="'+r.id+'">'+(r.applyAmount||'')+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="loanAmount" data-id="'+r.id+'">'+(r.loanAmount||'')+'</td>'
-      +'<td>'+(ed?'<select data-field="status" data-id="'+r.id+'" onchange="uf(this)" style="width:100%;font-size:12px">'+STS.map(function(s){return'<option value="'+s+'"'+(r.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select>':'<span style="font-size:12px">'+r.status+'</span>')+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="detail" data-id="'+r.id+'">'+r.detail+'</td>'
-      +'<td class="ch" '+(ed?'contenteditable':'')+' data-field="note" data-id="'+r.id+'">'+(r.note||'')+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="nextDate" data-id="'+r.id+'" class="'+(ov?'ov':'')+'">'+(r.nextDate||'')+'</td>'
-      +'<td '+(ed?'contenteditable':'')+' data-field="person" data-id="'+r.id+'">'+(r.person||'')+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="date" data-id="'+r.id+'">'+esc(r.date)+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="customerName" data-id="'+r.id+'">'+esc(r.customerName||'')+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="bank" data-id="'+r.id+'">'+esc(r.bank)+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="applyAmount" data-id="'+r.id+'">'+esc(r.applyAmount||'')+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="loanAmount" data-id="'+r.id+'">'+esc(r.loanAmount||'')+'</td>'
+      +'<td>'+(ed?'<span class="stag" style="background:'+CS[si]+';color:rgba(0,0,0,.7)" onclick="quickStatus('+r.id+',this)" title="点击切换状态">'+esc(r.status)+'</span>':'<span style="font-size:11px">'+esc(r.status)+'</span>')+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="detail" data-id="'+r.id+'" title="'+esc(r.detail)+'">'+esc(r.detail)+'</td>'
+      +'<td class="ch" '+(ed?'contenteditable':'')+' data-field="note" data-id="'+r.id+'">'+esc(r.note||'')+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="nextDate" data-id="'+r.id+'" class="'+(ov?'ov':'')+'">'+esc(r.nextDate||'')+'</td>'
+      +'<td '+(ed?'contenteditable':'')+' data-field="person" data-id="'+r.id+'">'+esc(r.person||'')+'</td>'
       +'<td>'+(ed?'<button class="btn bsm" onclick="oe('+r.id+')">✏️</button> <button class="btn bsm bd" onclick="dl('+r.id+')">🗑</button>':'<span style="font-size:10px;color:var(--t2)">无权限</span>')+'</td></tr>'}).join('');
-  if(st){document.querySelectorAll('#tb td[contenteditable]').forEach(function(td){var t=td.textContent;if(t.toLowerCase().includes(st))td.innerHTML=t.replace(new RegExp('('+st.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark class="sh">$1</mark>')})}
+  if(st){document.querySelectorAll('#tb td[contenteditable]').forEach(function(td){safeHighlight(td,st)})}
   document.querySelectorAll('td[contenteditable]').forEach(function(td){td.addEventListener('blur',function(){uf(td)})});
   document.getElementById('rc').textContent='第'+page+'/'+tp+'页 共'+fd.length+'条'+(cu.role==='sub'?'（仅我的客户）':'');
   document.getElementById('pp').innerHTML='<button class="btn bsm" onclick="goPage(1)" '+(page<=1?'disabled':'')+'>«</button> <button class="btn bsm" onclick="goPage('+(page-1)+')" '+(page<=1?'disabled':'')+'>‹</button> <span style="font-size:12px;margin:0 4px">'+page+'/'+tp+'</span> <button class="btn bsm" onclick="goPage('+(page+1)+')" '+(page>=tp?'disabled':'')+'>›</button> <button class="btn bsm" onclick="goPage('+tp+')" '+(page>=tp?'disabled':'')+'>»</button>';rss()}
@@ -271,35 +356,41 @@ function rss(){
   var at=sub.reduce(function(s,r){return s+(parseFloat(r.applyAmount)||0)},0),lt=sub.reduce(function(s,r){return s+(parseFloat(r.loanAmount)||0)},0);
   var cs=['#818cf8','#38bdf8','#c084fc','#fb7185','#fbbf24','#f87171','#f472b6','#fb923c','#2dd4bf','#10b981','#9ca3af'];
   var mx=Math.max.apply(null,STS.map(function(s){return sub.filter(function(r){return r.status===s}).length}))||1;
-  var bs=STS.map(function(s,i){var n=sub.filter(function(r){return r.status===s}).length;var pct=n>0?Math.max(Math.round(n/mx*100),12):4;return'<div class="bar" style="background:'+cs[i]+';height:'+pct+'%" title="'+s+': '+n+'条"><span class="bn">'+(n||'')+'</span><span class="bl">'+s.slice(0,2)+'</span></div>'}).join('');
+  var bs=STS.map(function(s,i){var n=sub.filter(function(r){return r.status===s}).length;var pct=n>0?Math.max(Math.round(n/mx*100),12):4;return'<div class="bar" style="background:'+cs[i]+';height:'+pct+'%" title="点击筛选：'+s+' ('+n+'条)" onclick="document.getElementById(\'fs\').value=\''+s+'\';page=1;rt()"><span class="bn">'+(n||'')+'</span><span class="bl">'+s.slice(0,2)+'</span></div>'}).join('');
   var label=cu&&cu.role==='sub'?'（我的）':'';
   var teamLine=cu&&cu.role==='sub'?'<div style="font-size:11px;color:var(--t2);margin-top:4px">👥 团队共 <b>'+t+'</b> 条记录</div>':'';
-  document.getElementById('stats').innerHTML='<div class="sc sct"><div class="lb">📋 总记录'+label+'</div><div class="vl">'+sub.length+'</div>'+teamLine+'</div><div class="sc scs"><div class="lb">✅ 已放款'+label+'</div><div class="vl">'+d+'</div></div><div class="sc sca"><div class="lb">🔄 进行中'+label+'</div><div class="vl">'+a+'</div></div><div class="sc scd"><div class="lb">🚫 已拒绝'+label+'</div><div class="vl">'+rj+'</div></div><div class="sc sct"><div class="lb">📝 总授信(万)'+label+'</div><div class="vl">'+at+'</div></div><div class="sc scs"><div class="lb">💰 总放款(万)'+label+'</div><div class="vl">'+lt+'</div></div><div class="sd"><div class="tt">📊 状态分布</div><div class="bars">'+bs+'</div></div>'}
+  var od=sub.filter(function(r){return r.nextDate&&r.nextDate<todayStr()&&r.status!=='已放款'&&r.status!=='已拒绝'}).length;
+  document.getElementById('stats').innerHTML='<div class="sc scs"><div class="lb">💰 累计放款(万)'+label+'</div><div class="vl">'+lt+'</div></div><div class="sc sca"><div class="lb">🔄 进行中'+label+'</div><div class="vl">'+a+'</div></div><div class="sc sct"><div class="lb">📝 授信总额(万)'+label+'</div><div class="vl">'+at+'</div></div><div class="sc sct"><div class="lb">📋 总记录'+label+'</div><div class="vl">'+sub.length+'</div>'+teamLine+'</div><div class="sc scs"><div class="lb">✅ 已放款'+label+'</div><div class="vl">'+d+'</div></div><div class="sc scd"><div class="lb">⚠️ 逾期跟进</div><div class="vl">'+od+'</div></div><div class="charts"><div class="sd"><div class="tt">📊 状态分布</div><div class="bars">'+bs+'</div></div></div>';}
 
-function wrLog(action,recId,detail){var u=cu?cu.name:'?';fetch(LU,{method:'POST',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({username:u,action:action,record_id:recId,detail:detail})}).catch(function(){})}
-
+// ════════ 更新 ════════
 async function uf(el){
   if(!cu)return;var id=parseInt(el.dataset.id),field=el.dataset.field,value=el.tagName==='SELECT'?el.value:el.textContent.trim();
   var rec=records.find(function(r){return r.id===id});if(!rec||rec[field]===value)return;
   if(!ce(rec)){alert('无权限：只能编辑归属人为「'+cu.name+'」的记录');rt();return}
+  var oldVal=rec[field];
+  if(field==='note'&&rec.note!==value){noteHistory(id,rec.note,value)}
   var dbf=DM[field]||field;
-  if(field==='status'&&value==='已放款'&&(!rec.loanAmount||rec.loanAmount==='')){rec.loanAmount=rec.applyAmount||'';await PAp({id:'eq.'+id},{loan_amount:parseFloat(rec.applyAmount)||0})}
-  var upd={};if(['applyAmount','loanAmount'].indexOf(field)>=0)upd[dbf]=parseFloat(value)||0;else upd[dbf]=value;
-  try{await PAp({id:'eq.'+id},upd);rec[field]=value;document.getElementById('ls').textContent='已保存 '+new Date().toLocaleTimeString('zh-CN');if(field==='status')rt()}catch(e){alert('保存失败')}}
+  if(field==='status'&&value==='已放款'&&(!rec.loanAmount||rec.loanAmount==='')){rec.loanAmount=rec.applyAmount||'';await PA({id:'eq.'+id},{loan_amount:parseFloat(rec.applyAmount)||0,updated_by:cu.name}).catch(function(){return PA({id:'eq.'+id},{loan_amount:parseFloat(rec.applyAmount)||0})})}
+  var upd={updated_by:cu.name};if(['applyAmount','loanAmount'].indexOf(field)>=0)upd[dbf]=parseFloat(value)||0;else upd[dbf]=value;
+  try{await PA({id:'eq.'+id},upd).catch(function(){delete upd.updated_by;return PA({id:'eq.'+id},upd)});rec[field]=value;wrLog('update',id,'字段修改',field,oldVal,value,rec.customerName);document.getElementById('ls').textContent='已保存 '+new Date().toLocaleTimeString('zh-CN');if(field==='status')rt()}catch(e){alert('保存失败')}}
 
 function stt(col){sc=sc===col?(sd=sd==='asc'?'desc':'asc',col):(sd='asc',col);rt()}
+function quickStatus(id,el){var r=records.find(function(x){return x.id===id});if(!r||!ce(r))return;el.style.display='none';var s=document.createElement('select');s.style.cssText='width:100%;font-size:11px;padding:2px';s.innerHTML=STS.map(function(v){return'<option value="'+v+'"'+(r.status===v?' selected':'')+'>'+v+'</option>'}).join('');s.onchange=function(){el.textContent=s.value;el.style.display='';el.style.background=CS[SI[s.value]||0];el.style.color='rgba(0,0,0,.7)';s.remove();r.status=s.value;uf({dataset:{id:id,field:'status'},tagName:'SELECT',value:s.value})};s.onblur=function(){s.remove();el.style.display=''};el.parentElement.appendChild(s);s.focus()}
 function goPage(p){page=p;rt()}
-function cf(){document.getElementById('fs').value='全部';document.getElementById('ff').value='';document.getElementById('ft').value='';document.getElementById('fk').value='';st='';page=1;rt()}
+function cf(){document.getElementById('fs').value='全部';document.getElementById('ff').value='';document.getElementById('ft').value='';document.getElementById('fk').value='';window._quickFilter='';st='';page=1;['qfToday','qfOverdue','qfWeek'].forEach(function(id){var b=document.getElementById(id);if(b){b.style.background='';b.style.color=''}});rt()}
+function quickFilter(type){window._quickFilter=type;page=1;['qfToday','qfOverdue','qfWeek'].forEach(function(id){var b=document.getElementById(id);if(b){b.style.background='';b.style.color=''}});var btn=document.getElementById('qf'+type.charAt(0).toUpperCase()+type.slice(1));if(btn){btn.style.background='#3b82f6';btn.style.color='#fff'}rt()}
 
-function add(){
+async function fetchPersonList(){try{if(!acctList.length)await loadAccts();return getPersonList()}catch(e){return []}}
+async function add(){
   if(!cu)return;document.getElementById('mt').textContent='新增记录';document.getElementById('f0').value='';
   document.getElementById('f1').value=new Date().toISOString().slice(0,10);
   ['f2','f3','f4','f5','f7','f10','f11'].forEach(function(id){document.getElementById(id).value=''});
   document.getElementById('f6').value='预约开户';
-  var p=document.getElementById('f12');
-  if(cu.role==='super'||cu.role==='deputy'){p.readOnly=false;p.style.background='';p.value='';p.placeholder='输入归属人'}
-  else{p.readOnly=true;p.style.background='#f3f4f6';p.value=cu.name}
-  document.getElementById('mo').classList.add('on')}
+  var p=document.getElementById('f12');p.innerHTML='<option value="">加载中...</option>';
+  if(cu.role==='super'||cu.role==='deputy'){p.disabled=false;p.style.background=''}else{p.disabled=true;p.style.background='#f3f4f6'}
+  document.getElementById('mo').classList.add('on');
+  var names=await fetchPersonList();p.innerHTML=names.map(function(n){return'<option value="'+n+'">'+n+'</option>'}).join('');
+  if(cu.role==='sub')p.value=cu.name}
 
 function oe(id){
   if(!cei(id)){alert('无权限编辑此记录');return}
@@ -310,10 +401,10 @@ function oe(id){
   document.getElementById('f5').value=r.loanAmount||'';document.getElementById('f6').value=r.status;
   document.getElementById('f7').value=r.detail;document.getElementById('f10').value=r.note||'';
   document.getElementById('f11').value=r.nextDate||'';
-  var p=document.getElementById('f12');
-  if(cu.role==='super'||cu.role==='deputy'){p.readOnly=false;p.style.background='';p.value=r.person||''}
-  else{p.readOnly=true;p.style.background='#f3f4f6';p.value=r.person||''}
-  document.getElementById('mo').classList.add('on')}
+  var p=document.getElementById('f12');p.innerHTML='<option value="">加载中...</option>';
+  if(cu.role==='super'||cu.role==='deputy'){p.disabled=false;p.style.background=''}else{p.disabled=true;p.style.background='#f3f4f6'}
+  document.getElementById('mo').classList.add('on');
+  fetchPersonList().then(function(names){p.innerHTML=names.map(function(n){return'<option value="'+n+'"'+(r.person===n?' selected':'')+'>'+n+'</option>'}).join('')})}
 function cm(){document.getElementById('mo').classList.remove('on')}
 
 async function sv(){
@@ -321,76 +412,153 @@ async function sv(){
   if(cu.role==='sub'&&pv!==cu.name){alert('只能创建/编辑归属人为「'+cu.name+'」的记录');return}
   var obj={date:document.getElementById('f1').value,customer_name:document.getElementById('f2').value.trim(),bank:document.getElementById('f3').value.trim(),apply_amount:parseFloat(document.getElementById('f4').value)||0,loan_amount:parseFloat(document.getElementById('f5').value)||0,status:document.getElementById('f6').value,detail:document.getElementById('f7').value.trim(),note:document.getElementById('f10').value.trim(),next_date:document.getElementById('f11').value||null,person:pv};
   if(!obj.bank){alert('请填写行口');return}
-  try{if(eid){if(!cei(parseInt(eid))){alert('无权限');return};await PAp({id:'eq.'+parseInt(eid)},obj);wrLog('update',parseInt(eid),obj.status)}else{var res=await PO(obj);wrLog('insert',res[0]?res[0].id:0,obj.status)}cm();document.getElementById('ls').textContent='已保存';lr()}catch(e){alert('保存失败')}}
+  try{if(eid){if(!cei(parseInt(eid))){alert('无权限');return};var oldRec=records.find(function(r){return r.id===parseInt(eid)})||{};obj.updated_by=cu.name;await PA({id:'eq.'+parseInt(eid)},obj).catch(function(){delete obj.updated_by;return PA({id:'eq.'+parseInt(eid)},obj)});wrLog('update',parseInt(eid),'表单保存','record',JSON.stringify(oldRec),JSON.stringify(obj),obj.customer_name)}else{obj.updated_by=cu.name;var res=await PO(obj).catch(function(){delete obj.updated_by;return PO(obj)});wrLog('insert',res[0]?res[0].id:0,obj.status,'record','',JSON.stringify(obj),obj.customer_name)}cm();document.getElementById('ls').textContent='已保存';lr()}catch(e){alert('保存失败')}}
 
-async function dl(id){if(!cei(id)){alert('无权限');return};if(!confirm('移入回收站？'))return;try{await PAp({id:'eq.'+parseInt(id)},{is_deleted:true});wrLog('delete',parseInt(id),'');lr()}catch(e){alert('删除失败')}}
+async function dl(id){if(!cei(id)){alert('无权限');return};var r=records.find(function(x){return x.id===parseInt(id)})||{};if(!confirm('移入回收站？'))return;try{var patch={is_deleted:true,deleted_at:new Date().toISOString(),deleted_by:cu.name,updated_by:cu.name};await PA({id:'eq.'+parseInt(id)},patch).catch(function(){return PA({id:'eq.'+parseInt(id)},{is_deleted:true})});wrLog('delete',parseInt(id),'移入回收站','is_deleted','false','true',r.customerName);lr()}catch(e){alert('删除失败')}}
 
-function utb(){var b=document.getElementById('tb2');if(trash.length>0){b.classList.add('on');var names=trash.map(function(r){return'<span style="margin:0 8px">'+r.customerName+'('+r.bank.slice(0,10)+') <button class="btn bsm" onclick="rei('+r.id+')">↩恢复</button></span>'}).join('');b.innerHTML='<span>🗑 '+trash.length+'条</span><div><span style="font-size:11px">'+names+'</span><button class="btn bsm" onclick="ra()">↩全部恢复</button> <button class="btn bsm bd" onclick="et()">清空</button></div>'}else b.classList.remove('on')}
-async function rei(id){try{await PAp({id:'eq.'+parseInt(id)},{is_deleted:false});wrLog('restore',id,'');lr()}catch(e){}}
-async function ra(){if(!confirm('恢复全部？'))return;try{var ids=trash.map(function(r){return r.id});await PAp({id:'in.('+ids.join(',')+')'},{is_deleted:false});lr()}catch(e){}}
-async function et(){if(!confirm('永久删除？'))return;try{var ids=trash.map(function(r){return r.id});await DE({id:'in.('+ids.join(',')+')'});lr()}catch(e){}}
+function utb(){var b=document.getElementById('tb2');if(trash.length>0){b.classList.add('on');var names=trash.map(function(r){return'<div style="margin:4px 0">'+esc(r.customerName||'未填客户')+'('+esc((r.bank||'').slice(0,10))+') <span style="color:var(--t2)">删除人:'+esc(r.deletedBy||'-')+' 删除时间:'+(r.deletedAt?fmtTime(r.deletedAt):'-')+'</span> <button class="btn bsm" onclick="rei('+r.id+')">↩恢复</button></div>'}).join('');b.innerHTML='<span>🗑 '+trash.length+'条</span><div style="max-width:80%;font-size:11px">'+names+'<button class="btn bsm" onclick="raAll()">↩全部恢复</button> <button class="btn bsm bd" onclick="et()">清空</button></div>'}else b.classList.remove('on')}
+async function rei(id){var r=trash.find(function(x){return x.id===parseInt(id)})||{};try{var patch={is_deleted:false,deleted_at:null,deleted_by:'',updated_by:cu.name};await PA({id:'eq.'+parseInt(id)},patch).catch(function(){return PA({id:'eq.'+parseInt(id)},{is_deleted:false})});wrLog('restore',id,'恢复记录','is_deleted','true','false',r.customerName);lr()}catch(e){alert('恢复失败')}}
+async function raAll(){if(!confirm('恢复全部？'))return;try{var ids=trash.map(function(r){return r.id});if(!ids.length)return;await PA({id:'in.('+ids.join(',')+')'},{is_deleted:false,deleted_at:null,deleted_by:'',updated_by:cu.name}).catch(function(){return PA({id:'in.('+ids.join(',')+')'},{is_deleted:false})});wrLog('restore',null,'全部恢复 '+ids.length+' 条');lr()}catch(e){alert('恢复失败')}}
+async function et(){if(!confirm('永久删除？'))return;try{var ids=trash.map(function(r){return r.id});if(!ids.length)return;await DE({id:'in.('+ids.join(',')+')'});wrLog('purge',null,'永久删除 '+ids.length+' 条');lr()}catch(e){alert('清空失败')}}
 
-function exp(){
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function exportRows(rows,prefix){
   var hd=['日期','客户姓名','行口(地点)','授信金额(万)','放款金额(万)','进度状态','进度详情','备注','下次跟进','归属人'];
   var ks=['date','customerName','bank','applyAmount','loanAmount','status','detail','note','nextDate','person'];
-  var fs=document.getElementById('fs').value,fk=document.getElementById('fk').value.toLowerCase(),ff=document.getElementById('ff').value,ftv=document.getElementById('ft').value;
-  var fd=records.filter(function(r){
-    if(cu&&cu.role==='sub'&&r.person!==cu.name)return false;
-    if(fs!=='全部'&&r.status!==fs)return false;if(ff&&r.date<ff)return false;if(ftv&&r.date>ftv)return false;
-    if(fk){var h=(r.customerName+r.bank+r.applyAmount+r.loanAmount+r.detail+r.note+r.person+r.nextDate+r.status).toLowerCase();if(!h.includes(fk))return false}
-    return true});
-  var csv='﻿'+hd.join(',')+'\n'+fd.map(function(r){return ks.map(function(k){return'"'+((r[k]||'').toString().replace(/"/g,'""'))+'"'}).join(',')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='客户跟进表_'+new Date().toISOString().slice(0,10)+'.csv';a.click()}
+  var csv='﻿'+hd.map(csvCell).join(',')+'\n'+rows.map(function(r){return ks.map(function(k){return csvCell(r[k]||'')}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=prefix+'_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)
+}
+function exp(mode){
+  var rows=(mode==='all')?records.filter(function(r){return !(cu&&cu.role==='sub'&&r.person!==cu.name)}):visibleRecords();
+  var label=currentFilterLabel(mode);
+  exportRows(rows,'客户跟进表_'+label);
+}
 
-function imp(input){var f=input.files[0];if(!f)return;var rd=new FileReader();rd.onload=async function(e){var t=e.target.result;if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);var ls=t.split(/\r?\n/).filter(function(l){return l.trim()});if(ls.length<2){alert('至少需要标题行+数据行');input.value='';return}var hd=ls[0].split(',').map(function(h){return h.replace(/"/g,'').trim()});var mp={'日期':'date','客户姓名':'customer_name','行口(地点)':'bank','行口':'bank','授信金额(万)':'apply_amount','放款金额(万)':'loan_amount','进度状态':'status','进度详情':'detail','备注':'note','下次跟进':'next_date','归属人':'person'};var rows=[];for(var i=1;i<ls.length;i++){var vs=pl(ls[i]);if(!vs.length)continue;var o={};for(var j=0;j<hd.length;j++){var k=mp[hd[j]]||hd[j];o[k]=(vs[j]||'').replace(/^"|"$/g,'').trim()}if(!o.bank)continue;o.apply_amount=parseFloat(o.apply_amount)||0;o.loan_amount=parseFloat(o.loan_amount)||0;rows.push(o)}if(!rows.length){alert('无有效数据');input.value='';return}try{await PO(rows);alert('成功导入 '+rows.length+' 条！');input.value='';lr()}catch(ex){alert('导入失败')}};rd.readAsText(f,'UTF-8')}
+var _importRows=[];
+function imp(input){
+  var f=input.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(e){
+    var t=e.target.result;if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);
+    var ls=t.split(/\r?\n/).filter(function(l){return l.trim()});
+    if(ls.length<2){alert('至少需要标题行+数据行');input.value='';return}
+    var hd=pl(ls[0]).map(function(h){return h.replace(/^"/"$/g,'').trim()});
+    var mp={'日期':'date','客户姓名':'customer_name','行口(地点)':'bank','行口':'bank','授信金额(万)':'apply_amount','放款金额(万)':'loan_amount','进度状态':'status','进度详情':'detail','备注':'note','下次跟进':'next_date','归属人':'person'};
+    var rows=[],bad=[],names=getPersonList();
+    for(var i=1;i<ls.length;i++){
+      var vs=pl(ls[i]);if(!vs.length)continue;var o={},errs=[];
+      for(var j=0;j<hd.length;j++){var k=mp[hd[j]]||hd[j];o[k]=(vs[j]||'').replace(/^"/"$/g,'').trim()}
+      if(!o.bank)errs.push('缺少行口');
+      if(o.status&&STS.indexOf(o.status)<0){errs.push('状态不合法，已按预约开户处理');o.status='预约开户'}
+      if(!o.status)o.status='预约开户';
+      if(cu.role==='sub'){o.person=cu.name}else if(o.person&&names.indexOf(o.person)<0){errs.push('归属人不存在')}
+      if(!o.person&&cu.role!=='sub')errs.push('缺少归属人');
+      o.apply_amount=parseFloat(o.apply_amount)||0;o.loan_amount=parseFloat(o.loan_amount)||0;
+      if(o.next_date==='')o.next_date=null;
+      if(errs.some(function(x){return x==='缺少行口'||x==='归属人不存在'||x==='缺少归属人'}))bad.push({line:i+1,errors:errs,row:o});else rows.push(o)
+    }
+    if(!rows.length){alert('无有效数据');input.value='';return}
+    _importRows=rows;
+    var prev=rows.slice(0,5).map(function(r){return'<tr><td>'+esc(r.date||'')+'</td><td>'+esc(r.customer_name||'')+'</td><td>'+esc(r.bank||'')+'</td><td>'+esc(r.apply_amount||'')+'</td><td>'+esc(r.status||'')+'</td><td>'+esc(r.person||'')+'</td></tr>'}).join('');
+    var badHtml=bad.slice(0,8).map(function(x){return'<div>第 '+x.line+' 行：'+esc(x.errors.join('；'))+'</div>'}).join('');
+    document.getElementById('importPreview').innerHTML='<div style="font-size:12px;margin-bottom:8px">共读取 <b>'+(ls.length-1)+'</b> 行；有效 <b style="color:var(--s)">'+rows.length+'</b> 行；无效 <b style="color:var(--d)">'+bad.length+'</b> 行</div><div style="max-height:200px;overflow:auto"><table style="min-width:auto;font-size:10px"><tr><th>日期</th><th>客户</th><th>行口</th><th>金额</th><th>状态</th><th>归属</th></tr>'+prev+'</table></div>'+(badHtml?'<div style="margin-top:8px;color:var(--d);font-size:11px">'+badHtml+(bad.length>8?'<div>还有 '+(bad.length-8)+' 行未显示</div>':'')+'</div>':'')+'<div style="margin-top:8px;font-size:12px">确认后只导入有效数据。</div>';
+    document.getElementById('importModal').classList.add('on');input.value=''
+  };
+  rd.readAsText(f,'UTF-8')
+}
+async function doImport(){var rows=_importRows;if(!rows.length)return;try{rows=rows.map(function(r){r.updated_by=cu.name;return r});await PO(rows).catch(function(){rows.forEach(function(r){delete r.updated_by});return PO(rows)});wrLog('insert',null,'CSV导入 '+rows.length+' 条');alert('✅ 成功导入 '+rows.length+' 条！');_importRows=[];document.getElementById('importModal').classList.remove('on');lr()}catch(ex){alert('导入失败')}}
 function pl(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(q){if(ch==='"'){if(i+1<l.length&&l[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else c+=ch}}r.push(c);return r}
 
-function lout(msg){if(msg||confirm('退出？')){cu=null;localStorage.removeItem('cu');document.getElementById('lo2').style.display='flex';document.getElementById('app').style.display='none';records=[];document.getElementById('acctBtn').style.display='none';clearTimeout(window._t)}}function ri(){clearTimeout(window._t);window._t=setTimeout(function(){lout(true)},3600000)}document.addEventListener('click',ri);document.addEventListener('keydown',ri)
 
-function loadAccts(){try{var d=await fetch(AU+'?select=*&order=id.desc',{headers:H}).then(function(r){return r.json()});acctList=d||[];renderAccts()}catch(e){}}
-function renderAccts(){
-  var list=acctList;
-  if(cu.role==='deputy')list=list.filter(function(a){return a.username!==SUPER_NAME});
-  document.getElementById('acctList').innerHTML=list.map(function(a){
-    var pwShow=(a.username===cu.name)?'<code>******</code>（自己的密码已隐藏）':'<code>******</code>';
-    var canEdit=(cu.role==='super'||a.username!==SUPER_NAME);
-    return'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid var(--bd)"><span>'+(a.role==='super'?'👑':(a.role==='deputy'?'🥈':'👤'))+' <strong>'+a.username+'</strong> 密码:'+pwShow+' '+(a.is_active?'✅':'❌')+'</span><div>'+(canEdit?'<button class="btn bsm" onclick="acctUpd('+a.id+',\''+a.username+'\',\''+a.password+'\',\''+a.role+'\','+a.is_active+')">✏️</button> <button class="btn bsm bd" onclick="delAcct('+a.id+')">🗑</button>':'<span style="font-size:10px;color:var(--t2)">受保护</span>')+'</div></div>'}).join('')||'<div style="color:var(--t2);text-align:center;padding:20px">暂无账号</div>'}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cm();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('fk').focus()}if((e.ctrlKey||e.metaKey)&&e.key==='n'){e.preventDefault();add()}});
+document.getElementById('mo').addEventListener('click',function(e){if(e.target===e.currentTarget)cm()});
+document.getElementById('app').style.display='none';
 
-async function addAcct(){var n=document.getElementById('aun').value.trim(),rp=document.getElementById('apw').value.trim()||'123456',r=document.getElementById('arl').value;if(!n){alert('请输入用户名');return};if(cu.role==='deputy'&&r==='super'){alert('控制不能创建总控账号');return};var hp=await h256(rp);try{await fetch(AU,{method:'POST',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({username:n,password:hp,role:r})});if(!ACCOUNTS[r])ACCOUNTS[r]={};ACCOUNTS[r][n]=hp;document.getElementById('aun').value='';document.getElementById('apw').value='';loadAccts()}catch(e){alert('用户名已存在或添加失败')}}
-async function acctUpd(id,n,p,r,ia){var nn=prompt('新用户名（取消=不改）',n);if(nn==null)return;var np=prompt('新密码（取消=不改）',p);if(np==null)return;var nr=confirm('角色：'+r+'\n确定=总控 取消=子账号')?'super':'sub';var na=confirm('启用账号？确定=启用 取消=禁用');try{await fetch(AU+'?id=eq.'+id,{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({username:nn,password:np,role:nr,is_active:na})});loadAccts()}catch(e){alert('修改失败')}}
-async function delAcct(id){if(!confirm('删除此账号？'))return;try{await fetch(AU+'?id=eq.'+id,{method:'DELETE',headers:H});loadAccts()}catch(e){alert('删除失败')}}
-function acctMgmt(){
-  if(cu.role==='deputy')document.getElementById('arlSuper').style.display='none';
-  else document.getElementById('arlSuper').style.display='';
-  loadAccts();document.getElementById('am').classList.add('on')}
-
+// ════════ 修改密码 ════════
 async function chPw(){
+  if(!cu){alert('请先登录');return}
   var oldPw=prompt('当前密码：');if(!oldPw)return;
   var ohpw=await h256(oldPw);
-  var list=ACCOUNTS[cu.role]||{},expect=list[cu.name];
-  if(!expect||ohpw!==expect){
-    try{var db=await fetch(AU+'?select=password&username=eq.'+encodeURIComponent(cu.name),{headers:{apikey:K,'Authorization':'Bearer '+K}}).then(function(r){return r.json()});
-    if(!db||!db.length||db[0].password!==ohpw){alert('当前密码错误');return}}
-    catch(e){alert('当前密码错误');return}
-  }
-  doChangePw();}
+  try{
+    var db=await fetch(AU+'?select=password&username=eq.'+encodeURIComponent(cu.name)+'&is_active=eq.true',{headers:{apikey:K,'Authorization':'Bearer '+K}}).then(function(r){return r.json()});
+    if(!db||!db.length||db[0].password!==ohpw){alert('当前密码错误');return}
+  }catch(e){alert('当前密码错误');return}
+  doChangePw();
+}
 async function doChangePw(){
   var np=prompt('新密码：');if(!np||np.length<3){alert('密码至少3位');return}
   var np2=prompt('确认新密码：');if(np!==np2){alert('两次密码不一致');return}
   var hnp=await h256(np);
-  fetch(AU+'?username=eq.'+encodeURIComponent(cu.name),{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({password:hnp})}).then(function(){
-    if(!ACCOUNTS[cu.role])ACCOUNTS[cu.role]={};ACCOUNTS[cu.role][cu.name]=hnp;
-    alert('✅ 密码已更新！');
-  }).catch(function(){
-    if(!ACCOUNTS[cu.role])ACCOUNTS[cu.role]={};ACCOUNTS[cu.role][cu.name]=hnp;
-    alert('✅ 密码已更新（本地生效）');
-  });
+  fetch(AU+'?username=eq.'+encodeURIComponent(cu.name),{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({password:hnp,must_change_password:false,updated_at:new Date().toISOString()})}).then(function(){wrLog('password',null,'修改自己的密码');alert('✅ 密码已更新！')}).catch(function(){alert('密码更新失败')});
 }
 
-document.addEventListener('keydown',function(e){if(e.key==='Escape')cm();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('fk').focus()}if((e.ctrlKey||e.metaKey)&&e.key==='n'){e.preventDefault();add()}});
-document.getElementById('mo').addEventListener('click',function(e){if(e.target===e.currentTarget)cm()});
-
+// ════════ 自动登录 ════════
 (function(){var s=localStorage.getItem("cu");if(s){try{var d=JSON.parse(s);cu={name:d.name,role:d.role};loginOk(d.role,d.name)}catch(e){}}})();
+
+// V2.1.4：清理 CloudBase 测试域名注入的时间戳/图片/背景层
+(function(){
+  function isAllowedBodyElement(el){
+    if(!el || el.nodeType !== 1) return false;
+    var id = el.id || '';
+    var cls = el.className || '';
+    if(id === 'loader' || id === 'login' || id === 'app') return true;
+    if(String(cls).includes('mo') || String(cls).includes('modal')) return true;
+    var tag = el.tagName;
+    return ['SCRIPT','STYLE','LINK','META','TITLE'].includes(tag);
+  }
+
+  function looksLikeCloudBaseText(text){
+    if(!text) return false;
+    var t = String(text).trim();
+    if(!t) return false;
+    return /^\[([A-Z][a-z]{2}\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+GMT[+-]\d+)\]/.test(t)
+      || /GMT[+-]\d+/.test(t)
+      || /CloudBase|腾讯云开发|测试域名|tcb-warning/i.test(t);
+  }
+
+  function looksLikeInjectedElement(el){
+    if(!el || el.nodeType !== 1) return false;
+    if(isAllowedBodyElement(el)) return false;
+    var tag = el.tagName;
+    var text = (el.innerText || el.textContent || '').slice(0, 200);
+    var attrs = Array.from(el.attributes || []).map(function(a){return a.name + '=' + a.value}).join(' ');
+    if(['IMG','SVG','IFRAME','VIDEO','CANVAS','OBJECT','EMBED','PICTURE','SOURCE'].includes(tag)) return true;
+    if(looksLikeCloudBaseText(text)) return true;
+    if(/tcb-warning|cloudbase|CloudBase|测试域名|GMT[+-]\d+/.test(attrs)) return true;
+    return false;
+  }
+
+  function cleanInjectedNodes(){
+    try{
+      document.documentElement.style.backgroundImage = 'none';
+      document.body.style.backgroundImage = 'none';
+      Array.from(document.body.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          if(looksLikeCloudBaseText(n.textContent)) n.remove();
+          return;
+        }
+        if(n.nodeType === 1 && looksLikeInjectedElement(n)) n.remove();
+      });
+    }catch(e){}
+  }
+
+  cleanInjectedNodes();
+  window.addEventListener('DOMContentLoaded', cleanInjectedNodes);
+  window.addEventListener('load', cleanInjectedNodes);
+  setTimeout(cleanInjectedNodes, 300);
+  setTimeout(cleanInjectedNodes, 1000);
+  setTimeout(cleanInjectedNodes, 3000);
+
+  try{
+    new MutationObserver(function(){ cleanInjectedNodes(); }).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['style','class','id']
+    });
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
